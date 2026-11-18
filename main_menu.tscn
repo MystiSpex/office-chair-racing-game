@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://sj60xmpbmjwj" path="res://Assets/image.png" id="1_06t4h"]
 [ext_resource type="Script" uid="uid://dmk2jfx5xgl45" path="res://single_player.gd" id="2_7vrkn"]
 [ext_resource type="Script" uid="uid://dwos7xn1tdwcm" path="res://score_container.gd" id="3_fu7sn"]
+[ext_resource type="Script" uid="uid://dvst4s21fjsbe" path="res://multi_player_button.gd" id="3_jix8l"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_g4v7s"]
 font_size = 77
@@ -78,16 +79,17 @@ grow_vertical = 0
 theme = SubResource("Theme_7vrkn")
 theme_override_constants/separation = 4
 
-[node name="SinglePlayer" type="Button" parent="Button Container" unique_id=1385462352]
+[node name="Time Trial" type="Button" parent="Button Container" unique_id=1385462352]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
-text = "Singleplayer"
+text = "Time Trial"
 script = ExtResource("2_7vrkn")
 
 [node name="MultiPlayer" type="Button" parent="Button Container" unique_id=1714069580]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Multiplayer"
+script = ExtResource("3_jix8l")
 
 [node name="Settings" type="Button" parent="Button Container" unique_id=1569004427]
 layout_mode = 2
@@ -116,4 +118,5 @@ text = "High Scores"
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[connection signal="pressed" from="Button Container/SinglePlayer" to="Button Container/SinglePlayer" method="_on_pressed"]
+[connection signal="pressed" from="Button Container/Time Trial" to="Button Container/Time Trial" method="_on_pressed"]
+[connection signal="pressed" from="Button Container/MultiPlayer" to="Button Container/MultiPlayer" method="_on_pressed"]

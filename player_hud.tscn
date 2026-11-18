@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bupemb26r5b8q"]
 
 [ext_resource type="Script" uid="uid://baukmv1jfhqcw" path="res://player_hud.gd" id="1_68aq0"]
-[ext_resource type="Script" uid="uid://csokaml14a2id" path="res://timer_label.gd" id="1_tvw2b"]
 [ext_resource type="Script" uid="uid://cb7c5slnw8ll1" path="res://placement.gd" id="2_cs3pk"]
+[ext_resource type="PackedScene" uid="uid://eb6rddilr4ju" path="res://timer_control.tscn" id="2_jwy5a"]
 [ext_resource type="Script" uid="uid://ywfnpjoo3v76" path="res://lap_counter.gd" id="3_6vp4k"]
 [ext_resource type="Script" uid="uid://durp0wa2fd10h" path="res://spedometer.gd" id="4_9ty2v"]
 
@@ -25,34 +25,8 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="TimerControl" type="Control" parent="VBoxContainer" unique_id=1103958883]
+[node name="TimerControl" parent="VBoxContainer" unique_id=659691181 instance=ExtResource("2_jwy5a")]
 layout_mode = 2
-size_flags_horizontal = 8
-script = ExtResource("1_tvw2b")
-
-[node name="Timer" type="Timer" parent="VBoxContainer/TimerControl" unique_id=631597451]
-one_shot = true
-
-[node name="TimeLabel" type="Label" parent="VBoxContainer/TimerControl" unique_id=2064957338]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -73.0
-offset_bottom = 23.0
-grow_horizontal = 0
-theme_override_font_sizes/font_size = 24
-text = "00:00.000"
-
-[node name="Label" type="Label" parent="VBoxContainer/TimerControl" unique_id=1360678291]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -1.0
-offset_top = 35.0
-offset_bottom = 58.000023
-grow_horizontal = 0
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="." unique_id=1976591713]
 layout_mode = 1
@@ -91,8 +65,8 @@ offset_bottom = 42.0
 theme_override_font_sizes/font_size = 24
 script = ExtResource("3_6vp4k")
 
-[node name="Speedometer" type="Label" parent="."]
-anchors_preset = 12
+[node name="Speedometer" type="Label" parent="." unique_id=1715807576]
+layout_mode = 0
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 12.0

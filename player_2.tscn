@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://bdvtr85tmqhih"]
+
+[ext_resource type="Script" uid="uid://qicl0ndcvcdj" path="res://player_2.gd" id="1_1hlws"]
+[ext_resource type="PackedScene" uid="uid://bupemb26r5b8q" path="res://player_hud.tscn" id="2_0jhxp"]
+[ext_resource type="PackedScene" uid="uid://l06rslg55st4" path="res://Assets/BetterChair2.0.glb" id="3_6iqoo"]
+[ext_resource type="AudioStream" uid="uid://cf5bxp46f8vkv" path="res://chair_collision.wav" id="4_jaoer"]
+[ext_resource type="AudioStream" uid="uid://ccwjnajfc0agj" path="res://mus_officeChairRace1.ogg" id="5_8lhrm"]
+[ext_resource type="PackedScene" uid="uid://bq3f1eruev3vi" path="res://Assets/Player1WithShirtAndHat.glb" id="6_up5o4"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
+
+[node name="player2" type="CharacterBody3D" unique_id=300086047]
+collision_layer = 2
+script = ExtResource("1_1hlws")
+sensitivity = 0.075
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=609191207]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_g4v7s")
+
+[node name="PlayerHUD" parent="." unique_id=98866679 instance=ExtResource("2_0jhxp")]
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=913547265]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47583294, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Marker3D" unique_id=1460874143]
+transform = Transform3D(1, 0, 0, 0, 0.976039, 0.21759568, 0, -0.21759568, 0.976039, 0, 1.5137811, 2.4349365)
+
+[node name="BetterChair2_0" parent="." unique_id=592913218 instance=ExtResource("3_6iqoo")]
+transform = Transform3D(-0.465, 0, -4.0651592e-08, 0, 0.465, 0, 4.0651592e-08, 0, -0.465, 0, 0, 0)
+
+[node name="CollisionPlayer" type="AudioStreamPlayer3D" parent="." unique_id=420801353]
+stream = ExtResource("4_jaoer")
+
+[node name="BGMusic" type="AudioStreamPlayer3D" parent="." unique_id=1445181110]
+stream = ExtResource("5_8lhrm")
+
+[node name="Player1WithShirtAndHat" parent="." unique_id=359657634 instance=ExtResource("6_up5o4")]
+transform = Transform3D(-0.39, 0, -3.409488e-08, 0, 0.39, 0, 3.409488e-08, 0, -0.39, 0, 0.10741007, 0.13313425)

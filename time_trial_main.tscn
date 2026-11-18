@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://hrmhleklrn3u"]
+
+[ext_resource type="Texture2D" uid="uid://exvb2w0bvmwb" path="res://Assets/kloofendal_48d_partly_cloudy_puresky_2k.hdr" id="1_1t7jc"]
+[ext_resource type="PackedScene" uid="uid://cevq2apww4v2y" path="res://checkpoint.tscn" id="2_t21mm"]
+[ext_resource type="PackedScene" uid="uid://ctkox6r2uy38w" path="res://Track.tscn" id="3_3nmiy"]
+[ext_resource type="PackedScene" uid="uid://6ga3bicr8seh" path="res://Assets/Tree.glb" id="4_7njnt"]
+[ext_resource type="PackedScene" uid="uid://dn1l5mwqoq8yh" path="res://time_trial_player.tscn" id="5_37tun"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_h0fxn"]
+panorama = ExtResource("1_1t7jc")
+
+[sub_resource type="Sky" id="Sky_57qmd"]
+sky_material = SubResource("PanoramaSkyMaterial_h0fxn")
+
+[sub_resource type="Environment" id="Environment_302yd"]
+background_mode = 2
+sky = SubResource("Sky_57qmd")
+
+[node name="Time Trial Main" type="Node3D" unique_id=1440589264]
+
+[node name="Environment" type="Node3D" parent="." unique_id=500749538]
+
+[node name="Skybox" type="WorldEnvironment" parent="Environment" unique_id=515402190]
+environment = SubResource("Environment_302yd")
+
+[node name="Sun" type="DirectionalLight3D" parent="Environment" unique_id=1007610622]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="checkpoints" type="Node3D" parent="." unique_id=1638875268]
+
+[node name="checkpoint1" parent="checkpoints" unique_id=677590745 instance=ExtResource("2_t21mm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23696649, 3.6591625)
+checkpoint_id = &"checkpoint_1"
+
+[node name="checkpoint2" parent="checkpoints" unique_id=588029135 instance=ExtResource("2_t21mm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.83166, 0.23696649, 28.657085)
+checkpoint_id = &"checkpoint_2"
+checkpoint_number = 2
+
+[node name="CollisionShape3D" parent="checkpoints/checkpoint2" index="0" unique_id=357634788]
+transform = Transform3D(0.09769219, 0, 0.99521667, 0, 1, 0, -0.99521667, 0, 0.09769219, 0, 0, 0)
+
+[node name="checkpoint3" parent="checkpoints" unique_id=1075810330 instance=ExtResource("2_t21mm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.551064, 0.23696649, 3.6591625)
+checkpoint_id = &"checkpoint_3"
+checkpoint_number = 3
+
+[node name="checkpoint4" parent="checkpoints" unique_id=410002868 instance=ExtResource("2_t21mm")]
+transform = Transform3D(0.59614944, 0, -0.8028735, 0, 1, 0, 0.8028735, 0, 0.59614944, 18.86917, 0.23696649, -16.628345)
+checkpoint_id = &"checkpoint_4"
+checkpoint_number = 4
+
+[node name="checkpoint5" parent="checkpoints" unique_id=752132918 instance=ExtResource("2_t21mm")]
+transform = Transform3D(-0.5435721, 0, 0.8393625, 0, 1, 0, -0.8393625, 0, -0.5435721, 42.89062, 0, -49.4172)
+checkpoint_id = &"checkpoint_5"
+checkpoint_number = 5
+
+[node name="track1" parent="." unique_id=1855920337 instance=ExtResource("3_3nmiy")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
+
+[node name="Backdrop Assets" type="Node3D" parent="." unique_id=132856388]
+
+[node name="Tree" parent="Backdrop Assets" unique_id=811960688 instance=ExtResource("4_7njnt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.4852705, -1.4042063, -6.825266)
+
+[node name="Tree2" parent="Backdrop Assets" unique_id=537809195 instance=ExtResource("4_7njnt")]
+transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, 13.573676, -1.9142866, -45.67012)
+
+[node name="Tree3" parent="Backdrop Assets" unique_id=750388775 instance=ExtResource("4_7njnt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.897526, -1.4042063, 21.47104)
+
+[node name="Tree4" parent="Backdrop Assets" unique_id=1807364312 instance=ExtResource("4_7njnt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 87.86936, -1.4042063, -68.76327)
+
+[node name="Tree5" parent="Backdrop Assets" unique_id=1242308516 instance=ExtResource("4_7njnt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88.27513, -1.4042063, 69.27448)
+
+[node name="Tree6" parent="Backdrop Assets" unique_id=1658355641 instance=ExtResource("4_7njnt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.560199, -1.4042063, 46.06093)
+
+[node name="Tree7" parent="Backdrop Assets" unique_id=378509515 instance=ExtResource("4_7njnt")]
+transform = Transform3D(0.875, 0, 0, 0, 0.875, 0, 0, 0, 0.875, 31.917568, -1.4042063, -1.0633106)
+
+[node name="time_trial_player" parent="." unique_id=2095477813 instance=ExtResource("5_37tun")]
+
+[editable path="checkpoints/checkpoint1"]
+[editable path="checkpoints/checkpoint2"]
+[editable path="checkpoints/checkpoint3"]
+[editable path="checkpoints/checkpoint4"]

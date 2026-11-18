@@ -12,6 +12,7 @@
 [node name="chair_template" type="CharacterBody3D" unique_id=2095477813]
 collision_layer = 2
 script = ExtResource("1_2tccq")
+sensitivity = 0.075
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=958443347]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -23,10 +24,10 @@ shape = SubResource("CapsuleShape3D_g4v7s")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47583294, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Marker3D" unique_id=134887787]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55999994, 1.505)
+transform = Transform3D(1, 0, 0, 0, 0.9670415, 0.254619, 0, -0.254619, 0.9670415, 0, 1.6218867, 2.257975)
 
 [node name="BetterChair2_0" parent="." unique_id=592913218 instance=ExtResource("2_bh8ub")]
-transform = Transform3D(0.465, 0, 0, 0, 0.465, 0, 0, 0, 0.465, 0, 0, 0)
+transform = Transform3D(-0.465, 0, -4.0651592e-08, 0, 0.465, 0, 4.0651592e-08, 0, -0.465, 0, 0, 0)
 
 [node name="CollisionPlayer" type="AudioStreamPlayer3D" parent="." unique_id=1399807287]
 stream = ExtResource("4_md2iy")
@@ -35,4 +36,4 @@ stream = ExtResource("4_md2iy")
 stream = ExtResource("5_24qmg")
 
 [node name="Player1WithShirtAndHat" parent="." unique_id=359657634 instance=ExtResource("6_lmnsi")]
-transform = Transform3D(0.39, 0, 0, 0, 0.39, 0, 0, 0, 0.39, 0, 0.10741007, 0.13313425)
+transform = Transform3D(-0.39, 0, -3.409488e-08, 0, 0.39, 0, 3.409488e-08, 0, -0.39, 0, 0.10741007, 0.13313425)

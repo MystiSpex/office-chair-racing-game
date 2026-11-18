@@ -7,6 +7,7 @@ class_name ChairPlayer
 @onready var collision_sound = $CollisionPlayer
 @onready var bg_music = $BGMusic
 @onready var hud = $PlayerHUD
+@onready var player_camera: Camera3D = $Marker3D/Camera3D
 
 @export_category("Movement")
 @export var movement_speed: float = 10
@@ -25,11 +26,14 @@ var yaw: float
 var lap_count: int
 var was_hitting_wall: bool
 var race_finished := false
+var race_started := false
 
 signal lap_count_changed(lap_count: int)
 signal complete(time_seconds: float)
 
 func _ready() -> void:
+	hud.player = self
+	player_camera.current = true
 	camera.rotation.x = pitch
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	bg_music.play()
@@ -49,8 +53,14 @@ func _input(event: InputEvent) -> void:
 		camera.rotation.x = pitch
 
 func _physics_process(_delta: float) -> void:
-	yaw = rotation.y
 	var input_dir := Input.get_vector("left", "right", "forward", "back")
+	if Input.is_action_pressed("left"):
+		camera.rotation.y += sensitivity
+		pass
+	if Input.is_action_pressed("right"):
+		camera.rotation.y -= sensitivity
+		pass
+	yaw = rotation.y + camera.rotation.y
 	var target_velocity := Vector3.ZERO
 	if input_dir != Vector2.ZERO:
 		var move_dir := Vector3(input_dir.x, 0.0, input_dir.y).rotated(Vector3.UP, yaw)
@@ -81,17 +91,31 @@ func _physics_process(_delta: float) -> void:
 func direction() -> Vector3:
 	return Vector3.ZERO
 
+func get_lap_count() -> int:
+	return lap_count
+
+func get_total_laps() -> int:
+	return TOTAL_LAPS
+
 func _on_checkpoint_reached(checkpoint_number: int) -> void:
-	if checkpoint_number != 1 or race_finished:
+	if race_finished:
 		return
 
-	if lap_count >= TOTAL_LAPS - 1:
-		race_finished = true
-		hud.timer_control.pause_stopwatch()
-		complete.emit(hud.timer_control.time_elapsed)
+	if checkpoint_number != 1:
+		race_started = true
+		return
+
+	if not race_started:
 		return
 
 	lap_count += 1
+	if lap_count >= TOTAL_LAPS:
+		race_finished = true
+		hud.timer_control.pause_stopwatch()
+		lap_count_changed.emit(lap_count)
+		complete.emit(hud.timer_control.time_elapsed)
+		return
+
 	lap_count_changed.emit(lap_count)
 
 func _on_race_complete(time_seconds: float) -> void:

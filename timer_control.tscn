@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://eb6rddilr4ju"]
+
+[ext_resource type="Script" uid="uid://csokaml14a2id" path="res://timer_label.gd" id="1_s3vjc"]
+
+[node name="TimerControl" type="Control" unique_id=659691181]
+layout_mode = 3
+anchors_preset = 0
+size_flags_horizontal = 8
+script = ExtResource("1_s3vjc")
+
+[node name="Timer" type="Timer" parent="." unique_id=49128590]
+one_shot = true
+
+[node name="TimeLabel" type="Label" parent="." unique_id=1495177162]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -73.0
+offset_bottom = 23.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 24
+text = "00:00.000"
+
+[node name="Label" type="Label" parent="." unique_id=66631564]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -1.0
+offset_top = 35.0
+offset_bottom = 58.000023
+grow_horizontal = 0

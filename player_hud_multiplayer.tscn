@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://dqm4s6p54dpck"]
+
+[ext_resource type="Script" uid="uid://baukmv1jfhqcw" path="res://player_hud.gd" id="1_4pj6m"]
+[ext_resource type="Script" uid="uid://cb7c5slnw8ll1" path="res://placement.gd" id="3_inxd8"]
+[ext_resource type="Script" uid="uid://ywfnpjoo3v76" path="res://lap_counter.gd" id="4_8wiv2"]
+[ext_resource type="Script" uid="uid://durp0wa2fd10h" path="res://spedometer.gd" id="5_5phfd"]
+
+[node name="PlayerHUD" type="Control" unique_id=98866679]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_4pj6m")
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="." unique_id=1976591713]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Placement" type="Control" parent="VBoxContainer2" unique_id=611030877]
+layout_mode = 2
+size_flags_horizontal = 8
+script = ExtResource("3_inxd8")
+
+[node name="Label" type="Label" parent="VBoxContainer2/Placement" unique_id=231108862]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 40
+
+[node name="LapCounter" type="Label" parent="." unique_id=389776801]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 132.0
+offset_bottom = 42.0
+theme_override_font_sizes/font_size = 24
+script = ExtResource("4_8wiv2")
+
+[node name="Speedometer" type="Label" parent="." unique_id=1715807576]
+layout_mode = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = -40.0
+offset_right = 180.0
+offset_bottom = -10.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 24
+text = "Speed: 0.0"
+script = ExtResource("5_5phfd")

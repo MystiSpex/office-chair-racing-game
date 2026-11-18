@@ -3,9 +3,10 @@
 [ext_resource type="Script" uid="uid://dcmkk2pkp237f" path="res://main.gd" id="1_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://djsb3xnc3g35m" path="res://chair_template.tscn" id="1_ig7tw"]
 [ext_resource type="Texture2D" uid="uid://exvb2w0bvmwb" path="res://Assets/kloofendal_48d_partly_cloudy_puresky_2k.hdr" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://bdvtr85tmqhih" path="res://player_2.tscn" id="4_5vw27"]
 [ext_resource type="PackedScene" uid="uid://ctkox6r2uy38w" path="res://Track.tscn" id="5_7mycd"]
 [ext_resource type="PackedScene" uid="uid://cevq2apww4v2y" path="res://checkpoint.tscn" id="5_lquwl"]
-[ext_resource type="PackedScene" uid="uid://bgtthoeos4xoj" path="res://cpu.tscn" id="6_7mycd"]
+[ext_resource type="PackedScene" uid="uid://6ga3bicr8seh" path="res://Assets/Tree.glb" id="7_272bh"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_0xm2m"]
 panorama = ExtResource("3_h2yge")
@@ -29,17 +30,15 @@ environment = SubResource("Environment_yf5fn")
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
 shadow_enabled = true
 
-[node name="chair_template" parent="." unique_id=2095477813 instance=ExtResource("1_ig7tw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.013328195, 0)
-
 [node name="checkpoints" type="Node3D" parent="." unique_id=999967074]
 
 [node name="checkpoint1" parent="checkpoints" unique_id=677590745 instance=ExtResource("5_lquwl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23696649, 3.6591625)
-checkpoint_number = 1
+checkpoint_id = &"checkpoint_1"
 
 [node name="checkpoint2" parent="checkpoints" unique_id=493515392 instance=ExtResource("5_lquwl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.83166, 0.23696649, 28.657085)
+checkpoint_id = &"checkpoint_2"
 checkpoint_number = 2
 
 [node name="CollisionShape3D" parent="checkpoints/checkpoint2" index="0" unique_id=357634788]
@@ -47,19 +46,79 @@ transform = Transform3D(0.09769219, 0, 0.99521667, 0, 1, 0, -0.99521667, 0, 0.09
 
 [node name="checkpoint3" parent="checkpoints" unique_id=1973168775 instance=ExtResource("5_lquwl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.551064, 0.23696649, 3.6591625)
+checkpoint_id = &"checkpoint_3"
 checkpoint_number = 3
 
 [node name="checkpoint4" parent="checkpoints" unique_id=265807183 instance=ExtResource("5_lquwl")]
 transform = Transform3D(0.59614944, 0, -0.8028735, 0, 1, 0, 0.8028735, 0, 0.59614944, 18.86917, 0.23696649, -16.628345)
+checkpoint_id = &"checkpoint_4"
 checkpoint_number = 4
+
+[node name="checkpoint5" parent="checkpoints" unique_id=2105246172 instance=ExtResource("5_lquwl")]
+transform = Transform3D(-0.5435721, 0, 0.8393625, 0, 1, 0, -0.8393625, 0, -0.5435721, 42.89062, 0, -49.4172)
+checkpoint_id = &"checkpoint_5"
+checkpoint_number = 5
 
 [node name="track1" parent="." unique_id=1855920337 instance=ExtResource("5_7mycd")]
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
 
-[node name="CPU" parent="." unique_id=1647599474 instance=ExtResource("6_7mycd")]
-transform = Transform3D(0.48, 0, 0, 0, 0.48, 0, 0, 0, 0.48, 2.1295514, 0.2527082, 0)
+[node name="Backdrop Assets" type="Node3D" parent="." unique_id=1874906749]
 
-[connection signal="checkpoint_reached" from="checkpoints/checkpoint1" to="chair_template" method="_on_checkpoint_reached"]
+[node name="Tree" parent="Backdrop Assets" unique_id=811960688 instance=ExtResource("7_272bh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.4852705, -1.4042063, -6.825266)
+
+[node name="Tree2" parent="Backdrop Assets" unique_id=971359386 instance=ExtResource("7_272bh")]
+transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, 13.573676, -1.9142866, -45.67012)
+
+[node name="Tree3" parent="Backdrop Assets" unique_id=1173007021 instance=ExtResource("7_272bh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.897526, -1.4042063, 21.47104)
+
+[node name="Tree4" parent="Backdrop Assets" unique_id=627119765 instance=ExtResource("7_272bh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 87.86936, -1.4042063, -68.76327)
+
+[node name="Tree5" parent="Backdrop Assets" unique_id=633606179 instance=ExtResource("7_272bh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88.27513, -1.4042063, 69.27448)
+
+[node name="Tree6" parent="Backdrop Assets" unique_id=825675037 instance=ExtResource("7_272bh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.560199, -1.4042063, 46.06093)
+
+[node name="Tree7" parent="Backdrop Assets" unique_id=173657741 instance=ExtResource("7_272bh")]
+transform = Transform3D(0.875, 0, 0, 0, 0.875, 0, 0, 0, 0.875, 31.917568, -1.4042063, -1.0633106)
+
+[node name="SplitScreen" type="CanvasLayer" parent="." unique_id=55951179]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SplitScreen"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Player1Container" type="SubViewportContainer" parent="SplitScreen/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+stretch = true
+
+[node name="Player1Viewport" type="SubViewport" parent="SplitScreen/HBoxContainer/Player1Container" unique_id=1105286579]
+size = Vector2i(960, 1080)
+render_target_update_mode = 4
+
+[node name="player1" parent="SplitScreen/HBoxContainer/Player1Container/Player1Viewport" unique_id=2095477813 instance=ExtResource("1_ig7tw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.013328195, 0)
+
+[node name="Player2Container" type="SubViewportContainer" parent="SplitScreen/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+stretch = true
+
+[node name="Player2Viewport" type="SubViewport" parent="SplitScreen/HBoxContainer/Player2Container" unique_id=14298120]
+size = Vector2i(960, 1080)
+render_target_update_mode = 4
+
+[node name="player2" parent="SplitScreen/HBoxContainer/Player2Container/Player2Viewport" unique_id=300086047 instance=ExtResource("4_5vw27")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.013328195, 0)
 
 [editable path="checkpoints/checkpoint1"]
 [editable path="checkpoints/checkpoint2"]
