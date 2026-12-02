@@ -6,7 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://bdvtr85tmqhih" path="res://player_2.tscn" id="4_5vw27"]
 [ext_resource type="PackedScene" uid="uid://ctkox6r2uy38w" path="res://Track.tscn" id="5_7mycd"]
 [ext_resource type="PackedScene" uid="uid://cevq2apww4v2y" path="res://checkpoint.tscn" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://tspac48ntie3" path="res://StartingLineV2.glb" id="6_5vw27"]
 [ext_resource type="PackedScene" uid="uid://6ga3bicr8seh" path="res://Assets/Tree.glb" id="7_272bh"]
+[ext_resource type="PackedScene" uid="uid://c4l5jf7spfjj0" path="res://countdown_screen.tscn" id="9_kek77"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_0xm2m"]
 panorama = ExtResource("3_h2yge")
@@ -85,40 +87,50 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.560199, -1.4042063, 46.0609
 [node name="Tree7" parent="Backdrop Assets" unique_id=173657741 instance=ExtResource("7_272bh")]
 transform = Transform3D(0.875, 0, 0, 0, 0.875, 0, 0, 0, 0.875, 31.917568, -1.4042063, -1.0633106)
 
+[node name="StartingLineV2" parent="Backdrop Assets" unique_id=242006862 instance=ExtResource("6_5vw27")]
+
+[node name="Countdown Screen" parent="." unique_id=623221445 instance=ExtResource("9_kek77")]
+visibility_layer = 9
+
 [node name="SplitScreen" type="CanvasLayer" parent="." unique_id=55951179]
 
-[node name="HBoxContainer" type="HBoxContainer" parent="SplitScreen"]
+[node name="HBoxContainer" type="HBoxContainer" parent="SplitScreen" unique_id=162421386]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Player1Container" type="SubViewportContainer" parent="SplitScreen/HBoxContainer"]
+[node name="Player1Container" type="SubViewportContainer" parent="SplitScreen/HBoxContainer" unique_id=1089502628]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 stretch = true
 
 [node name="Player1Viewport" type="SubViewport" parent="SplitScreen/HBoxContainer/Player1Container" unique_id=1105286579]
-size = Vector2i(960, 1080)
+handle_input_locally = false
+size = Vector2i(574, 648)
 render_target_update_mode = 4
 
 [node name="player1" parent="SplitScreen/HBoxContainer/Player1Container/Player1Viewport" unique_id=2095477813 instance=ExtResource("1_ig7tw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.013328195, 0)
 
-[node name="Player2Container" type="SubViewportContainer" parent="SplitScreen/HBoxContainer"]
+[node name="Player2Container" type="SubViewportContainer" parent="SplitScreen/HBoxContainer" unique_id=1376472374]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 stretch = true
 
 [node name="Player2Viewport" type="SubViewport" parent="SplitScreen/HBoxContainer/Player2Container" unique_id=14298120]
-size = Vector2i(960, 1080)
+handle_input_locally = false
+size = Vector2i(574, 648)
 render_target_update_mode = 4
 
 [node name="player2" parent="SplitScreen/HBoxContainer/Player2Container/Player2Viewport" unique_id=300086047 instance=ExtResource("4_5vw27")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.013328195, 0)
+
+[connection signal="countdown_ended" from="Countdown Screen" to="SplitScreen/HBoxContainer/Player1Container/Player1Viewport/player1" method="_on_countdown_screen_countdown_ended"]
+[connection signal="countdown_ended" from="Countdown Screen" to="SplitScreen/HBoxContainer/Player2Container/Player2Viewport/player2" method="_on_countdown_screen_countdown_ended"]
 
 [editable path="checkpoints/checkpoint1"]
 [editable path="checkpoints/checkpoint2"]

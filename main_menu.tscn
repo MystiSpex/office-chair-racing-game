@@ -118,5 +118,25 @@ text = "High Scores"
 layout_mode = 2
 theme_override_constants/separation = 4
 
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=890972724]
+layout_mode = 0
+offset_left = 731.0
+offset_top = 26.0
+offset_right = 1104.0
+offset_bottom = 475.0
+
+[node name="Label" type="Label" parent="PanelContainer" unique_id=566804319]
+layout_mode = 2
+text = "Multiplayer Controls:
+ - Player 1: W for forwards movement, S for backwards movement, A for turning left, D for turning right
+ - Player 2: Arrow Up for forwards movement, Arrow Down for backwards movement, Arrow Left for turning left, Arrow Right for turning right
+Time Trial Controls:
+ - Same as Player 1 in Multiplayer
+Rules:
+ - Make it to the end as quick as possible.
+ - Players gain speed not crashing into walls, but slow down for a while after colliding.
+ - Follow the arrows built into the barriers and do 5 laps around the course before crossing the finish line to win."
+autowrap_mode = 3
+
 [connection signal="pressed" from="Button Container/Time Trial" to="Button Container/Time Trial" method="_on_pressed"]
 [connection signal="pressed" from="Button Container/MultiPlayer" to="Button Container/MultiPlayer" method="_on_pressed"]

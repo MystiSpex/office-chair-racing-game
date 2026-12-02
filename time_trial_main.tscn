@@ -1,10 +1,13 @@
 [gd_scene format=3 uid="uid://hrmhleklrn3u"]
 
 [ext_resource type="Texture2D" uid="uid://exvb2w0bvmwb" path="res://Assets/kloofendal_48d_partly_cloudy_puresky_2k.hdr" id="1_1t7jc"]
+[ext_resource type="Script" uid="uid://b8mspgbjm2y4p" path="res://time_trial_main.gd" id="1_7njnt"]
 [ext_resource type="PackedScene" uid="uid://cevq2apww4v2y" path="res://checkpoint.tscn" id="2_t21mm"]
 [ext_resource type="PackedScene" uid="uid://ctkox6r2uy38w" path="res://Track.tscn" id="3_3nmiy"]
 [ext_resource type="PackedScene" uid="uid://6ga3bicr8seh" path="res://Assets/Tree.glb" id="4_7njnt"]
 [ext_resource type="PackedScene" uid="uid://dn1l5mwqoq8yh" path="res://time_trial_player.tscn" id="5_37tun"]
+[ext_resource type="PackedScene" uid="uid://tspac48ntie3" path="res://StartingLineV2.glb" id="5_t21mm"]
+[ext_resource type="PackedScene" uid="uid://c4l5jf7spfjj0" path="res://countdown_screen.tscn" id="8_37tun"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_h0fxn"]
 panorama = ExtResource("1_1t7jc")
@@ -17,6 +20,7 @@ background_mode = 2
 sky = SubResource("Sky_57qmd")
 
 [node name="Time Trial Main" type="Node3D" unique_id=1440589264]
+script = ExtResource("1_7njnt")
 
 [node name="Environment" type="Node3D" parent="." unique_id=500749538]
 
@@ -82,7 +86,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.560199, -1.4042063, 46.0609
 [node name="Tree7" parent="Backdrop Assets" unique_id=378509515 instance=ExtResource("4_7njnt")]
 transform = Transform3D(0.875, 0, 0, 0, 0.875, 0, 0, 0, 0.875, 31.917568, -1.4042063, -1.0633106)
 
+[node name="StartingLineV2" parent="Backdrop Assets" unique_id=242006862 instance=ExtResource("5_t21mm")]
+
 [node name="time_trial_player" parent="." unique_id=2095477813 instance=ExtResource("5_37tun")]
+
+[node name="Countdown Screen" parent="." unique_id=623221445 instance=ExtResource("8_37tun")]
+
+[connection signal="checkpoint_reached" from="checkpoints/checkpoint1" to="time_trial_player" method="_on_checkpoint_reached"]
+[connection signal="checkpoint_reached" from="checkpoints/checkpoint2" to="time_trial_player" method="_on_checkpoint_reached"]
+[connection signal="checkpoint_reached" from="checkpoints/checkpoint3" to="time_trial_player" method="_on_checkpoint_reached"]
+[connection signal="checkpoint_reached" from="checkpoints/checkpoint4" to="time_trial_player" method="_on_checkpoint_reached"]
+[connection signal="checkpoint_reached" from="checkpoints/checkpoint5" to="time_trial_player" method="_on_checkpoint_reached"]
+[connection signal="countdown_ended" from="Countdown Screen" to="time_trial_player" method="_on_countdown_screen_countdown_ended"]
 
 [editable path="checkpoints/checkpoint1"]
 [editable path="checkpoints/checkpoint2"]
