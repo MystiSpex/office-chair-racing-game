@@ -1,5 +1,6 @@
 extends CharacterBody3D
 
+var finish = preload("res://finish.tscn")
 
 @onready var mesh = $MeshInstance3D
 @onready var camera = $Marker3D
@@ -102,7 +103,8 @@ func get_total_laps() -> int:
 
 func _on_checkpoint_reached(checkpoint_number: int) -> void:
 	if race_finished:
-		return
+		countdown_over = false
+		finish.add_child()
 
 	if checkpoint_number != 1:
 		race_started = true

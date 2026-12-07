@@ -1,6 +1,8 @@
 extends CharacterBody3D
 class_name ChairPlayer
 
+var finish = preload("res://finish.tscn")
+
 @onready var mesh = $MeshInstance3D
 @onready var camera = $Marker3D
 @onready var collision_shape = $CollisionShape3D
@@ -8,6 +10,8 @@ class_name ChairPlayer
 @onready var bg_music = $BGMusic
 @onready var hud = $PlayerHUD
 @onready var player_camera: Camera3D = $Marker3D/Camera3D
+@onready var particles: GPUParticles3D = get_node_or_null("GPUParticles3D") as GPUParticles3D
+var particle_material: ParticleProcessMaterial
 
 @export_category("Movement")
 @export var movement_speed: float = 10
@@ -19,6 +23,7 @@ class_name ChairPlayer
 @export_category("Sensitivity")
 @export var pitch: float = 0.0
 @export var sensitivity: float = 0.005
+@export var score_name := "Player"
 
 const TOTAL_LAPS := 4
 
@@ -28,6 +33,7 @@ var was_hitting_wall: bool
 var race_finished := false
 var race_started := false
 var countdown_over := false
+var particle_origin: Vector3
 
 signal lap_count_changed(lap_count: int)
 signal complete(time_seconds: float)
@@ -38,6 +44,10 @@ func _ready() -> void:
 	camera.rotation.x = pitch
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	bg_music.play()
+	if particles != null:
+		particle_material = particles.process_material as ParticleProcessMaterial
+		particle_origin = particles.position
+		particles.emitting = false
 	complete.connect(_on_race_complete)
 
 func _input(event: InputEvent) -> void:
@@ -74,6 +84,7 @@ func _physics_process(_delta: float) -> void:
 		velocity.x = move_toward(velocity.x, target_velocity.x, speed_change * _delta)
 		velocity.z = move_toward(velocity.z, target_velocity.z, speed_change * _delta)
 		move_and_slide()
+		_update_particle_trail()
 
 		var is_hitting_wall := false
 		for i in get_slide_collision_count():
@@ -91,6 +102,20 @@ func _physics_process(_delta: float) -> void:
 
 		if Input.is_action_just_pressed("ui_accept"):
 			return_to_menu()
+
+func _update_particle_trail() -> void:
+	if particles == null or particle_material == null:
+		return
+
+	var horizontal_velocity := Vector3(velocity.x, 0.0, velocity.z)
+	if horizontal_velocity.is_zero_approx():
+		particles.emitting = false
+		return
+
+	var local_trail_direction := (global_basis.inverse() * -horizontal_velocity.normalized()).normalized()
+	particle_material.direction = local_trail_direction
+	particles.position = particle_origin + local_trail_direction * 0.15
+	particles.emitting = true
 
 func direction() -> Vector3:
 	return Vector3.ZERO
@@ -123,7 +148,7 @@ func _on_checkpoint_reached(checkpoint_number: int) -> void:
 	lap_count_changed.emit(lap_count)
 
 func _on_race_complete(time_seconds: float) -> void:
-	ScoreStore.record_score("Player", time_seconds)
+	ScoreStore.record_score(score_name, time_seconds)
 	return_to_menu()
 
 func return_to_menu() -> void:

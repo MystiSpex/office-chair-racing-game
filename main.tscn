@@ -93,6 +93,7 @@ transform = Transform3D(0.875, 0, 0, 0, 0.875, 0, 0, 0, 0.875, 31.917568, -1.404
 visibility_layer = 9
 
 [node name="SplitScreen" type="CanvasLayer" parent="." unique_id=55951179]
+layer = -1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="SplitScreen" unique_id=162421386]
 anchors_preset = 15

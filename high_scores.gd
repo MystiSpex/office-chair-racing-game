@@ -5,6 +5,7 @@ const SAVE_PATH := "user://high_scores.save"
 const MAX_SCORES := 10
 
 var scores: Array[Dictionary] = []
+var player_name := "Player"
 
 signal scores_changed
 
@@ -16,8 +17,17 @@ func record_score(player_name: String, time_seconds: float) -> void:
 		push_error("Cannot record an invalid race time.")
 		return
 
-	scores.append({"name": player_name, "time": time_seconds})
+	var normalized_name := player_name.strip_edges()
+	if normalized_name.is_empty():
+		normalized_name = "Player"
+
+	scores.append({"name": normalized_name, "time": time_seconds})
 	_sort_and_limit()
+	_save_scores()
+	scores_changed.emit()
+
+func clear_scores() -> void:
+	scores.clear()
 	_save_scores()
 	scores_changed.emit()
 

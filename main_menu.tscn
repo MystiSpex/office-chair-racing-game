@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dl2wqbhlm3j3y"]
 
 [ext_resource type="Texture2D" uid="uid://sj60xmpbmjwj" path="res://Assets/image.png" id="1_06t4h"]
+[ext_resource type="Script" uid="uid://us8le4levo8d" path="res://main_menu.gd" id="1_nlkkf"]
 [ext_resource type="Script" uid="uid://dmk2jfx5xgl45" path="res://single_player.gd" id="2_7vrkn"]
 [ext_resource type="Script" uid="uid://dwos7xn1tdwcm" path="res://score_container.gd" id="3_fu7sn"]
 [ext_resource type="Script" uid="uid://dvst4s21fjsbe" path="res://multi_player_button.gd" id="3_jix8l"]
@@ -33,6 +34,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_nlkkf")
 
 [node name="Background Img" type="TextureRect" parent="." unique_id=1552247615]
 layout_mode = 1
@@ -101,7 +103,7 @@ layout_mode = 0
 offset_left = 31.0
 offset_top = 42.0
 offset_right = 361.0
-offset_bottom = 420.0
+offset_bottom = 450.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_ScoreBoard")
 script = ExtResource("3_fu7sn")
 
@@ -117,6 +119,19 @@ text = "High Scores"
 [node name="Scores" type="VBoxContainer" parent="ScoreBoard/VBoxContainer" unique_id=1386215547]
 layout_mode = 2
 theme_override_constants/separation = 4
+
+[node name="ScoreListSpacer" type="Control" parent="ScoreBoard/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ClearScores" type="Button" parent="ScoreBoard/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Clear Scores"
+
+[node name="ClearScoresConfirmation" type="ConfirmationDialog" parent="ScoreBoard"]
+title = "Clear High Scores"
+dialog_text = "Are you sure you want to erase all saved high scores?"
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=890972724]
 layout_mode = 0
@@ -137,6 +152,15 @@ Rules:
  - Players gain speed not crashing into walls, but slow down for a while after colliding.
  - Follow the arrows built into the barriers and do 5 laps around the course before crossing the finish line to win."
 autowrap_mode = 3
+
+[node name="LineEdit" type="LineEdit" parent="." unique_id=753133297]
+layout_mode = 0
+offset_left = 374.0
+offset_top = 546.0
+offset_right = 540.0
+offset_bottom = 617.0
+theme_override_font_sizes/font_size = 27
+placeholder_text = "Player name"
 
 [connection signal="pressed" from="Button Container/Time Trial" to="Button Container/Time Trial" method="_on_pressed"]
 [connection signal="pressed" from="Button Container/MultiPlayer" to="Button Container/MultiPlayer" method="_on_pressed"]

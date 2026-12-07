@@ -1,10 +1,20 @@
 extends PanelContainer
 
 @onready var score_list: VBoxContainer = $VBoxContainer/Scores
+@onready var clear_scores_button: Button = $VBoxContainer/ClearScores
+@onready var clear_scores_confirmation: ConfirmationDialog = $ClearScoresConfirmation
 
 func _ready() -> void:
 	ScoreStore.scores_changed.connect(set_scoreboard)
+	clear_scores_button.pressed.connect(_on_clear_scores_pressed)
+	clear_scores_confirmation.confirmed.connect(_on_clear_scores_confirmed)
 	set_scoreboard()
+
+func _on_clear_scores_pressed() -> void:
+	clear_scores_confirmation.popup_centered()
+
+func _on_clear_scores_confirmed() -> void:
+	ScoreStore.clear_scores()
 
 func set_scoreboard() -> void:
 	for child in score_list.get_children():
