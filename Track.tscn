@@ -1,11 +1,54 @@
 [gd_scene format=3 uid="uid://ctkox6r2uy38w"]
 
 [ext_resource type="PackedScene" uid="uid://7x4p78vqld68" path="res://Assets/track1.glb" id="1_ytexg"]
+[ext_resource type="PackedScene" uid="uid://bhmdlaog08vgt" path="res://Assets/Building.glb" id="2_fo0vr"]
 [ext_resource type="Script" uid="uid://wa8fr62rc5pv" path="res://track.gd" id="2_track"]
+[ext_resource type="PackedScene" uid="uid://ck26it6mgg0y6" path="res://Assets/Bush.glb" id="3_7by0s"]
+[ext_resource type="PackedScene" uid="uid://6ga3bicr8seh" path="res://Assets/Tree.glb" id="5_0j5gg"]
+[ext_resource type="PackedScene" uid="uid://itvnoi84jkox" path="res://Assets/ModelDeadGuy.glb" id="6_ayymx"]
 
 [node name="track1" type="StaticBody3D" unique_id=1855920337]
 script = ExtResource("2_track")
 
+[node name="Building2" parent="." unique_id=637612961 instance=ExtResource("2_fo0vr")]
+transform = Transform3D(0.035, 0, 0, 0, 0.035, 0, 0, 0, 0.035, 18, 0, 0)
+
 [node name="trackMesh" parent="." unique_id=1243296005 instance=ExtResource("1_ytexg")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=313364417]
+
+[node name="Bush" parent="." unique_id=744877171 instance=ExtResource("3_7by0s")]
+transform = Transform3D(0.525, 0, 0, 0, 0.525, 0, 0, 0, 0.525, -8.843454, 0, 9.539067)
+
+[node name="Bush2" parent="." unique_id=113103670 instance=ExtResource("3_7by0s")]
+transform = Transform3D(0.525, 0, 0, 0, 0.525, 0, 0, 0, 0.525, 7.712826, 0, 12.458882)
+
+[node name="Bush3" parent="." unique_id=2000270725 instance=ExtResource("3_7by0s")]
+transform = Transform3D(0.525, 0, 0, 0, 0.525, 0, 0, 0, 0.525, 4.3852367, 0, 2.7818336)
+
+[node name="Bush4" parent="." unique_id=333003856 instance=ExtResource("3_7by0s")]
+transform = Transform3D(0.525, 0, 0, 0, 0.525, 0, 0, 0, 0.525, 19.423048, 0, -12.766267)
+
+[node name="Bush5" parent="." unique_id=1879019337 instance=ExtResource("3_7by0s")]
+transform = Transform3D(0.525, 0, 0, 0, 0.525, 0, 0, 0, 0.525, -5.730091, 0, -2.979208)
+
+[node name="Tree" parent="." unique_id=628198613 instance=ExtResource("5_0j5gg")]
+transform = Transform3D(0.315, 0, 0, 0, 0.315, 0, 0, 0, 0.315, -5.6255255, -1.9073486e-06, -9.575449)
+
+[node name="Tree2" parent="." unique_id=1122500828 instance=ExtResource("5_0j5gg")]
+transform = Transform3D(0.315, 0, 0, 0, 0.315, 0, 0, 0, 0.315, 13.176732, -1.9073486e-06, 19.023966)
+
+[node name="Tree3" parent="." unique_id=1909683679 instance=ExtResource("5_0j5gg")]
+transform = Transform3D(0.315, 0, 0, 0, 0.315, 0, 0, 0, 0.315, 16.310085, -1.9073486e-06, -17.793602)
+
+[node name="Tree4" parent="." unique_id=1446637990 instance=ExtResource("5_0j5gg")]
+transform = Transform3D(0.315, 0, 0, 0, 0.315, 0, 0, 0, 0.315, 18.236717, -1.9073486e-06, 10.103397)
+
+[node name="Tree5" parent="." unique_id=1000850578 instance=ExtResource("5_0j5gg")]
+transform = Transform3D(0.315, 0, 0, 0, 0.315, 0, 0, 0, 0.315, 1.1804881, -1.9073486e-06, 16.666578)
+
+[node name="Tree6" parent="." unique_id=2021785022 instance=ExtResource("5_0j5gg")]
+transform = Transform3D(0.315, 0, 0, 0, 0.315, 0, 0, 0, 0.315, -11.765638, -1.9073486e-06, 2.387766)
+
+[node name="ModelDeadGuy" parent="." unique_id=1102313549 instance=ExtResource("6_ayymx")]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 7.0438538, 0, 3.8527908)

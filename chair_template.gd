@@ -3,7 +3,7 @@ class_name ChairPlayer
 
 var finish = preload("res://finish.tscn")
 
-@onready var mesh = $MeshInstance3D
+@onready var mesh = $PlayerModel2SittingChair
 @onready var camera = $Marker3D
 @onready var collision_shape = $CollisionShape3D
 @onready var collision_sound = $CollisionPlayer
@@ -70,9 +70,11 @@ func _physics_process(_delta: float) -> void:
 		var input_dir := Input.get_vector("left", "right", "forward", "back")
 		if Input.is_action_pressed("left"):
 			camera.rotation.y += sensitivity
+			mesh.rotation.y += sensitivity
 			pass
 		if Input.is_action_pressed("right"):
 			camera.rotation.y -= sensitivity
+			mesh.rotation.y -= sensitivity
 			pass
 		yaw = rotation.y + camera.rotation.y
 		var target_velocity := Vector3.ZERO
