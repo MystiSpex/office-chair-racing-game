@@ -12,8 +12,8 @@ dest_files=["res://.godot/imported/mus_officeChairRace1.ogg-e1023bddc3580cd1b9e1
 
 [params]
 
-loop=false
-loop_offset=0.0
-bpm=0.0
-beat_count=0
-bar_beats=4
+loop=true
+loop_offset=66.0
+bpm=170.0
+beat_count=443
+bar_beats=16
