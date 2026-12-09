@@ -3,7 +3,7 @@ class_name ChairPlayer
 
 var finish = preload("res://finish.tscn")
 
-@onready var mesh = $PlayerModel2SittingChair
+@onready var mesh = $Model
 @onready var camera = $Marker3D
 @onready var collision_shape = $CollisionShape3D
 @onready var collision_sound = $CollisionPlayer

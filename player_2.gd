@@ -2,7 +2,7 @@ extends CharacterBody3D
 
 var finish = preload("res://finish.tscn")
 
-@onready var mesh = $MeshInstance3D
+@onready var mesh = $Model
 @onready var camera = $Marker3D
 @onready var collision_shape = $CollisionShape3D
 @onready var collision_sound = $CollisionPlayer
@@ -60,9 +60,11 @@ func _physics_process(_delta: float) -> void:
 		var input_dir := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 		if Input.is_action_pressed("ui_left"):
 			camera.rotation.y += sensitivity
+			mesh.rotation.y += sensitivity
 			pass
 		if Input.is_action_pressed("ui_right"):
 			camera.rotation.y -= sensitivity
+			mesh.rotation.y -= sensitivity
 			pass
 		yaw = rotation.y + camera.rotation.y
 		var target_velocity := Vector3.ZERO
