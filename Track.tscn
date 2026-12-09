@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://ck26it6mgg0y6" path="res://Assets/Bush.glb" id="3_7by0s"]
 [ext_resource type="PackedScene" uid="uid://6ga3bicr8seh" path="res://Assets/Tree.glb" id="5_0j5gg"]
 [ext_resource type="PackedScene" uid="uid://itvnoi84jkox" path="res://Assets/ModelDeadGuy.glb" id="6_ayymx"]
+[ext_resource type="PackedScene" uid="uid://yf1r40fpm2dk" path="res://DeadGuyOnBush.glb" id="7_awv5f"]
 
 [node name="track1" type="StaticBody3D" unique_id=1855920337]
 script = ExtResource("2_track")
@@ -51,4 +52,7 @@ transform = Transform3D(0.315, 0, 0, 0, 0.315, 0, 0, 0, 0.315, 1.1804881, -1.907
 transform = Transform3D(0.315, 0, 0, 0, 0.315, 0, 0, 0, 0.315, -11.765638, -1.9073486e-06, 2.387766)
 
 [node name="ModelDeadGuy" parent="." unique_id=1102313549 instance=ExtResource("6_ayymx")]
-transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 7.0438538, 0, 3.8527908)
+transform = Transform3D(0.225, 0, 0, 0, 0.225, 0, 0, 0, 0.225, 7.0438538, 0, 3.8527908)
+
+[node name="DeadGuyOnBush" parent="." unique_id=148235556 instance=ExtResource("7_awv5f")]
+transform = Transform3D(0.22, 0, 0, 0, 0.22, 0, 0, 0, 0.22, 1.0784979, 0, 8.343214)
