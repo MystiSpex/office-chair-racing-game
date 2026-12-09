@@ -62,5 +62,5 @@ sub_emitter = NodePath(".")
 process_material = SubResource("ParticleProcessMaterial_pselu")
 draw_pass_1 = SubResource("SphereMesh_6shwi")
 
-[node name="PlayerModel2SittingChair" parent="." unique_id=2335896 instance=ExtResource("5_15vqv")]
-transform = Transform3D(-0.335, 0, -5.0583594e-08, 0, 0.335, 0, 5.0583594e-08, 0, -0.335, 0, 0, 0)
+[node name="Model" parent="." unique_id=2335896 instance=ExtResource("5_15vqv")]
+transform = Transform3D(-0.465, 0, -7.021305e-08, 0, 0.465, 0, 7.021305e-08, 0, -0.465, 0, 0, 0)

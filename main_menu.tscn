@@ -96,7 +96,7 @@ script = ExtResource("3_jix8l")
 [node name="Settings" type="Button" parent="Button Container" unique_id=1569004427]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
-text = "Settigs"
+text = "Settigs (Out of Order)"
 
 [node name="ScoreBoard" type="PanelContainer" parent="." unique_id=1386215546]
 layout_mode = 0
@@ -120,16 +120,16 @@ text = "High Scores"
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="ScoreListSpacer" type="Control" parent="ScoreBoard/VBoxContainer"]
+[node name="ScoreListSpacer" type="Control" parent="ScoreBoard/VBoxContainer" unique_id=725190358]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="ClearScores" type="Button" parent="ScoreBoard/VBoxContainer"]
+[node name="ClearScores" type="Button" parent="ScoreBoard/VBoxContainer" unique_id=719418563]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
 text = "Clear Scores"
 
-[node name="ClearScoresConfirmation" type="ConfirmationDialog" parent="ScoreBoard"]
+[node name="ClearScoresConfirmation" type="ConfirmationDialog" parent="ScoreBoard" unique_id=878813647]
 title = "Clear High Scores"
 dialog_text = "Are you sure you want to erase all saved high scores?"
 
